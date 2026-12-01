@@ -1,29 +1,7 @@
 {
   "_說明": "此檔由 scripts/fetch-taitung-events.mjs 自動產生，請勿手動編輯",
-  "_更新時間": "2026-11-29T01:46:21.125Z",
+  "_更新時間": "2026-12-01T09:40:08.893Z",
   "events": [
-    {
-      "id": "Event_376540000A_006277",
-      "town": "臺東市",
-      "name": "2026臺東藝術節｜眾聲之島",
-      "startDate": "2026-07-25",
-      "endDate": "2026-11-30",
-      "location": "臺東市 臺東藝文中心",
-      "description": "「眾聲之島」——在劇場，讓每一種存在被聽見",
-      "link": "",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=22.75654,121.14461"
-    },
-    {
-      "id": "Event_376540000A_006505",
-      "town": "臺東市",
-      "name": "漫遊縱谷 愛在花東",
-      "startDate": "2026-08-10",
-      "endDate": "2026-11-30",
-      "location": "臺東市",
-      "description": "「漫遊縱谷 愛在花東」是橫跨花蓮、台東縱谷的智慧觀光體驗活動。走訪 10 處特色地標，邊走邊用智慧語音導覽、AR 拍照與明信片集章認識在地，沿途領折價券、集滿後兌換限定完成禮。",
-      "link": "",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=22.75547,121.14834"
-    },
     {
       "id": "Event_A15010100H_005788",
       "town": "臺東市",
