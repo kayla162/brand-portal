@@ -86,6 +86,7 @@ scripts/          資料抓取與圖片最佳化腳本
 - **隱私優先** —— 解析時只讀取日期欄位、刻意不讀活動標題，客人姓名不會進入公開 repo；環境照自動清除含 GPS 的 EXIF，並支援以座標遮蔽車牌、門牌。
 - **時區正確** —— 活動「進行中」的判斷固定以台北時間計算，不受 GitHub Actions 的 UTC 環境影響。
 - **圖片最佳化** —— 26 張相機原檔約 97 MB，經腳本壓成 WebP 後約 5.5 MB，縮小約 94%。
+- **滾動視差** —— 全站共用一個 `requestAnimationFrame` 捲動迴圈（`src/lib/scroll.js`），照片位移有上限、永遠不露白邊；開啟「減少動態效果」時完全停用。
 - **Fail-safe 進場動畫** —— `Reveal` 元件以 IntersectionObserver 實作，並處理背景分頁、舊瀏覽器等情境，保證內容一定會顯示。
 - **無障礙** —— 語意標籤、完整鍵盤操作、「跳至主要內容」、`aria-label` / `aria-pressed`、尊重 `prefers-reduced-motion`。
 - **SEO 完整** —— title / description / canonical / Open Graph / Twitter Card / JSON-LD 一應俱全，分享到社群有漂亮的預覽卡片。

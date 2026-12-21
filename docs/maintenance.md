@@ -26,7 +26,8 @@
 └── src/
     ├── main.jsx                    進入點（BrowserRouter）
     ├── App.jsx                     共用外框（Header / Footer）+ 路由表
-    ├── index.css                   設計 token（配色 / 字型 / 動畫）+ 基礎樣式
+    ├── index.css                   設計 token（配色 / 字型 / 動畫）+ 共用按鈕、卡片樣式
+    ├── lib/scroll.js               全站共用的捲動迴圈（視差、頁首進度線）
     ├── pages/
     │   ├── HomePage.jsx            首頁
     │   ├── StayPage.jsx            度假小屋頁
@@ -52,8 +53,13 @@
     └── components/
         ├── Header.jsx              Logo + 品牌名稱 + 標語（捲動後變毛玻璃、跨頁導覽）
         ├── Hero.jsx                首頁主視覺
-        ├── BusinessGrid.jsx        品牌卡片排版（手機 1 欄 / 桌機 2 欄）
-        ├── BusinessCard.jsx        品牌卡片
+        ├── Hero.jsx                首頁滿版照片 Hero（三層視差）
+        ├── HomeIntro.jsx           首頁開場文字 + 錯落照片拼貼
+        ├── Marquee.jsx             橫向流動的地名帶
+        ├── PhotoBand.jsx           滿版視差照片帶（段落轉場）
+        ├── Parallax.jsx            滾動視差：useParallax / ParallaxImage
+        ├── BusinessGrid.jsx        品牌區（一列一個品牌，左右交替）
+        ├── BusinessCard.jsx        品牌列（照片 + 文字）
         ├── FoodCard.jsx            美食店家卡片
         ├── EnvironmentGallery.jsx  環境照相簿（預設 8 張，可展開全部）
         ├── ExperienceCard.jsx      在地體驗卡片
@@ -67,7 +73,7 @@
         ├── SocialLinks.jsx         社群 / 外部連結 icon 按鈕列
         ├── Footer.jsx              品牌 + 社群 + 聯絡資訊 + Copyright
         ├── Logo.jsx                Logo 標誌（SVG）
-        ├── Reveal.jsx              捲動進場動畫包裝
+        ├── Reveal.jsx              捲動進場動畫包裝（淡入 / 幕簾拉開）
         ├── ScrollToTop.jsx         換頁時自動捲回頂端
         └── icons/BrandIcons.jsx    Facebook / Instagram / LINE icon
 ```
@@ -112,8 +118,9 @@ React 元件不知道有幾個品牌、有幾家店，全部從 `src/data/` 讀�
 }
 ```
 
-卡片版面與附近景點一致：分類圖示 + 最推薦標籤 → 店名 → 介紹 → 查看地圖。
-圖示會自動用該分類的 emoji，不用逐家設定。
+卡片版面與附近景點一致：分類 + 最推薦標籤 → 店名 → 介紹 → 查看地圖。
+分類名稱會自動顯示，不用逐家設定。（資料裡的 emoji 欄位保留著，但畫面上刻意不顯示，
+全站改用編號與細線分段，視覺比較有質感。）
 
 `featured: true` 建議維持 **3 家**，推薦區是 3 欄，剛好排滿一列。
 

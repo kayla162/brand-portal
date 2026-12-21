@@ -2,45 +2,55 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
 /**
- * 在地體驗卡片（附近景點 / 一日遊 / 交通 / 旅遊資訊）。
+ * 在地體驗項目（最新活動 / 附近景點 / 一日遊 / 交通）。
  * 資料來自 src/data/experiences.js。
  *
- * 資料裡有 link 就會在卡片下方出現「查看」連結；沒有就只顯示文字。
- * 之後做好「一日遊」「交通」等子頁面時，只要在資料裡補上 link 即可。
+ * 在度假小屋頁排成一列「目錄」：上方一條粗線，每一格用細線分隔，
+ * 有 link 的整格都可以點，滑過時底色加深、箭頭往前推。
+ *
+ * 資料裡有 link 就整格可點；沒有就只顯示文字。
  */
-export default function ExperienceCard({ experience }) {
-  const { emoji, title, description, link } = experience;
+export default function ExperienceCard({ experience, index = 0 }) {
+  const { title, description, link } = experience;
 
-  return (
-    <article className="flex h-full flex-col rounded-[1.5rem] bg-surface p-6 ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgba(16,24,40,0.04),0_14px_32px_-18px_rgba(16,24,40,0.12)] transition-[translate,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_2px_4px_rgba(16,24,40,0.05),0_28px_48px_-24px_rgba(16,24,40,0.22)] focus-within:-translate-y-1">
-      <span
-        aria-hidden="true"
-        className="flex h-12 w-12 items-center justify-center rounded-2xl bg-forest/8 text-2xl"
-      >
-        {emoji}
+  const content = (
+    <>
+      <span aria-hidden="true" className="numeral text-xl text-brass">
+        {String(index + 1).padStart(2, "0")}
       </span>
 
-      <h3 className="mt-5 text-lg font-medium">{title}</h3>
+      <h3 className="mt-8 text-[1.5rem] tracking-[0.08em]">{title}</h3>
 
-      <p className="mt-2 flex-1 text-[0.9rem] leading-relaxed text-muted">
+      <p className="mt-3 flex-1 text-[0.92rem] leading-[1.9] text-muted">
         {description}
       </p>
 
       {link ? (
-        <Link
-          to={link}
-          aria-label={`查看${title}`}
-          className="group/cta mt-5 inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-forest/8 px-4 py-2.5 text-sm font-medium text-forest transition-[translate,background-color] duration-300 ease-out hover:-translate-y-0.5 hover:bg-forest hover:text-white"
-        >
+        <span className="mt-8 inline-flex items-center gap-2 text-[0.85rem] font-medium tracking-[0.14em] text-ink">
           查看
           <ArrowRight
             size={15}
-            strokeWidth={2}
+            strokeWidth={1.75}
             aria-hidden="true"
-            className="transition-transform duration-300 ease-out group-hover/cta:translate-x-1"
+            className="transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-1.5"
           />
-        </Link>
+        </span>
       ) : null}
-    </article>
+    </>
+  );
+
+  const className =
+    "group flex h-full flex-col border-b border-hairline px-1 py-9 transition-colors duration-500 sm:border-r sm:px-7";
+
+  return link ? (
+    <Link
+      to={link}
+      aria-label={`查看${title}`}
+      className={`${className} hover:bg-paper/70`}
+    >
+      {content}
+    </Link>
+  ) : (
+    <article className={className}>{content}</article>
   );
 }

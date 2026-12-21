@@ -13,10 +13,21 @@ import { useEffect, useRef, useState } from "react";
  *       等分頁回到前景再重新判斷一次
  *    4. 瀏覽器不支援 IntersectionObserver → 直接顯示
  *
+ *  variant：
+ *    'rise'（預設）淡入 + 向上浮起，適合文字與卡片
+ *    'mask'         像幕簾由下往上拉開，裡面的照片同時由略大收回原尺寸
+ *
+ *  動畫本身寫在 index.css 的 .reveal / .reveal-mask，這裡只負責「何時觸發」。
  *  使用者若在系統關閉動畫（prefers-reduced-motion），index.css 會停用過場效果。
  * ============================================================================
  */
-export default function Reveal({ children, delay = 0, className = "" }) {
+export default function Reveal({
+  children,
+  delay = 0,
+  variant = "rise",
+  as: Tag = "div",
+  className = "",
+}) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
 
@@ -64,22 +75,26 @@ export default function Reveal({ children, delay = 0, className = "" }) {
     };
   }, []);
 
-  // 一旦顯示就把 observer 相關的事情忘掉，之後永遠保持可見
-  useEffect(() => {
-    if (!visible) return;
-    const node = ref.current;
-    if (node) node.dataset.revealed = "true";
-  }, [visible]);
-
+  // mask：被觀察的是外層，裁切（clip-path）放在內層。
+  // 若直接裁切被觀察的元素，Chrome 會把「完全被裁掉」視為不在畫面內，
+  // IntersectionObserver 與圖片 lazy-load 都永遠不會觸發，照片就一直是空的。
   return (
-    <div
+    <Tag
       ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-[opacity,translate] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
-      } ${className}`}
+      data-revealed={visible ? "true" : undefined}
+      style={delay && variant !== "mask" ? { transitionDelay: `${delay}ms` } : undefined}
+      className={`${variant === "mask" ? "reveal-mask" : "reveal"} ${className}`}
     >
-      {children}
-    </div>
+      {variant === "mask" ? (
+        <div
+          className="reveal-mask-inner"
+          style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+        >
+          {children}
+        </div>
+      ) : (
+        children
+      )}
+    </Tag>
   );
 }

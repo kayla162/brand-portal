@@ -29,36 +29,30 @@ export default function FoodMapPage() {
 
   // 篩選按鈕 = 「全部」加上所有分類
   const filterButtons = [
-    { id: "all", label: "全部", emoji: "🍽️" },
+    { id: "all", label: "全部" },
     ...foodCategories,
   ];
 
   return (
-    <section className="px-5 pb-24 pt-32 sm:px-8 sm:pb-32 sm:pt-40">
-      <div className="mx-auto max-w-6xl">
+    <section className="pb-28 pt-28 sm:pb-40 sm:pt-36">
+      <div className="container-page">
         {/* 返回度假小屋頁 */}
         <Link
           to="/stay"
-          className="group inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-medium text-muted transition-colors duration-300 hover:text-forest"
+          className="link-line text-muted"
         >
-          <ArrowLeft
-            size={16}
-            strokeWidth={2}
-            aria-hidden="true"
-            className="transition-transform duration-300 ease-out group-hover:-translate-x-1"
-          />
+          <ArrowLeft size={15} strokeWidth={1.75} aria-hidden="true" />
           返回度假小屋
         </Link>
 
         {/* 頁面標題 */}
         <SectionHeading
-          emoji="🍜"
           eyebrow="度假小屋主人推薦"
           title="美食地圖"
           description="從早餐、咖啡下午茶，到家常菜與無菜單料理，探索度假小屋主人推薦的在地美食。"
           titleId="food-map-heading"
           level={1}
-          className="mt-6"
+          className="mt-10 sm:mt-14"
         />
 
         {/* 營業時間提醒 */}
@@ -76,7 +70,7 @@ export default function FoodMapPage() {
         <div
           role="group"
           aria-label="美食分類篩選"
-          className="mt-9 flex flex-wrap gap-2.5"
+          className="mt-12 flex flex-wrap gap-2"
         >
           {filterButtons.map((button) => {
             const isActive = activeCategory === button.id;
@@ -87,13 +81,12 @@ export default function FoodMapPage() {
                 type="button"
                 onClick={() => setActiveCategory(button.id)}
                 aria-pressed={isActive}
-                className={`inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-[translate,background-color,color] duration-300 ease-out hover:-translate-y-0.5 ${
+                className={`inline-flex min-h-11 items-center border px-5 py-2 text-[0.85rem] font-medium tracking-[0.12em] transition-colors duration-500 ${
                   isActive
-                    ? "bg-forest text-white"
-                    : "bg-surface text-muted ring-1 ring-black/[0.06] hover:text-forest"
+                    ? "border-forest bg-forest text-canvas"
+                    : "border-hairline text-muted hover:border-ink/40 hover:text-ink"
                 }`}
               >
-                <span aria-hidden="true">{button.emoji}</span>
                 {button.label}
               </button>
             );
@@ -120,11 +113,8 @@ export default function FoodMapPage() {
 
         {/* 小提醒 */}
         <Reveal>
-          <div className="mt-12 rounded-[1.5rem] bg-brass/10 p-6 sm:mt-14 sm:p-7">
-            <h2 className="text-lg font-medium">
-              <span aria-hidden="true" className="mr-2.5">
-                {foodNotes.tip.emoji}
-              </span>
+          <div className="mt-12 note-box sm:mt-14">
+            <h2 className="text-lg tracking-[0.08em]">
               {foodNotes.tip.title}
             </h2>
             <p className="mt-3 text-[0.9rem] leading-relaxed text-muted">

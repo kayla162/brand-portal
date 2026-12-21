@@ -27,9 +27,8 @@ const ORDER = ["facebook", "instagram", "line", "website", "booking"];
 
 /** 兩種配色：淺色卡片上 / 深色 Footer 上 */
 const TONES = {
-  light:
-    "text-muted hover:bg-forest hover:text-white focus-visible:bg-forest focus-visible:text-white",
-  dark: "text-white/65 hover:bg-white/15 hover:text-white focus-visible:bg-white/15 focus-visible:text-white",
+  light: "text-ink/55 hover:text-forest focus-visible:text-forest",
+  dark: "text-white/60 hover:text-white focus-visible:text-white",
 };
 
 export default function SocialLinks({
@@ -37,7 +36,7 @@ export default function SocialLinks({
   /** 加在 aria-label 前面的品牌名稱，讓螢幕閱讀器知道是「誰的」Facebook */
   label = "",
   tone = "light",
-  size = 19,
+  size = 18,
   className = "",
 }) {
   const items = ORDER.filter((key) => LINK_META[key] && links[key]);
@@ -61,9 +60,14 @@ export default function SocialLinks({
               {...(isExternal
                 ? { target: "_blank", rel: "noopener noreferrer" }
                 : {})}
-              className={`inline-flex h-11 w-11 items-center justify-center rounded-full transition duration-300 ease-out hover:-translate-y-0.5 ${TONES[tone]}`}
+              className={`group/social relative inline-flex h-11 w-11 items-center justify-center transition-colors duration-500 ${TONES[tone]}`}
             >
-              <Icon size={size} strokeWidth={1.75} />
+              <Icon size={size} strokeWidth={1.5} />
+              {/* 滑過時底下畫出一條短線 */}
+              <span
+                aria-hidden="true"
+                className="absolute bottom-1.5 left-1/2 h-px w-4 -translate-x-1/2 scale-x-0 bg-current transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover/social:scale-x-100"
+              />
             </a>
           </li>
         );

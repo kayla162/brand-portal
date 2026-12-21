@@ -22,6 +22,7 @@ import Reveal from "./Reveal.jsx";
 /** 預設顯示張數。改這個數字就能調整「一開始看到幾張」 */
 const INITIAL_COUNT = 8;
 
+
 export default function EnvironmentGallery({ photos, moreLabel, lessLabel }) {
   const [expanded, setExpanded] = useState(false);
   const toggleRef = useRef(null);
@@ -44,12 +45,13 @@ export default function EnvironmentGallery({ photos, moreLabel, lessLabel }) {
 
   return (
     <div>
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+      {/* 偶數欄往下錯開，排起來像攝影集的版面，而不是整齊的縮圖牆 */}
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-3 sm:gap-x-5 sm:gap-y-5 lg:grid-cols-4 [&>li:nth-child(even)]:mt-10 sm:[&>li:nth-child(even)]:mt-16">
         {visiblePhotos.map((photo, index) => (
           <li key={photo.id}>
-            {/* 進場動畫的延遲最多累積到第 8 張，否則展開後最後一張要等兩秒多才出現 */}
-            <Reveal delay={Math.min(index, INITIAL_COUNT - 1) * 60}>
-              <figure className="overflow-hidden rounded-[1.25rem] bg-forest/8 ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgba(16,24,40,0.04),0_14px_32px_-18px_rgba(16,24,40,0.12)] transition-[translate,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_2px_4px_rgba(16,24,40,0.05),0_28px_48px_-24px_rgba(16,24,40,0.22)]">
+            {/* 進場動畫的延遲最多累積到第 4 張，否則展開後最後一張要等很久才出現 */}
+            <Reveal variant="mask" delay={(index % 4) * 90}>
+              <figure className="img-zoom overflow-hidden bg-paper">
                 <div className="aspect-[4/3]">
                   <img
                     src={photo.src}
@@ -64,18 +66,21 @@ export default function EnvironmentGallery({ photos, moreLabel, lessLabel }) {
                 </div>
               </figure>
             </Reveal>
+            <p aria-hidden="true" className="numeral mt-2 text-[0.8rem] text-muted">
+              {String(index + 1).padStart(2, "0")}
+            </p>
           </li>
         ))}
       </ul>
 
       {hasMore ? (
-        <div className="mt-8 flex justify-center">
+        <div className="mt-14 flex justify-center">
           <button
             ref={toggleRef}
             type="button"
             onClick={toggle}
             aria-expanded={expanded}
-            className="group/toggle inline-flex min-h-11 items-center gap-2 rounded-full bg-forest/8 px-5 py-2.5 text-sm font-medium text-forest transition-[translate,background-color] duration-300 ease-out hover:-translate-y-0.5 hover:bg-forest hover:text-white"
+            className="btn btn-outline"
           >
             {expanded
               ? lessLabel

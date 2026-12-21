@@ -20,41 +20,35 @@ export default function TransportPage() {
   }, []);
 
   return (
-    <section className="px-5 pb-24 pt-32 sm:px-8 sm:pb-32 sm:pt-40">
-      <div className="mx-auto max-w-3xl">
+    <section className="pb-28 pt-28 sm:pb-40 sm:pt-36">
+      <div className="container-page"><div className="max-w-3xl">
         {/* 返回度假小屋頁 */}
         <Link
           to="/stay"
-          className="group inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-medium text-muted transition-colors duration-300 hover:text-forest"
+          className="link-line text-muted"
         >
-          <ArrowLeft
-            size={16}
-            strokeWidth={2}
-            aria-hidden="true"
-            className="transition-transform duration-300 ease-out group-hover:-translate-x-1"
-          />
+          <ArrowLeft size={15} strokeWidth={1.75} aria-hidden="true" />
           返回度假小屋
         </Link>
 
         {/* 頁面標題 */}
         <SectionHeading
-          emoji={transport.intro.emoji}
           eyebrow="交通方式"
           title={transport.intro.title}
           description={transport.intro.description}
           titleId="transport-heading"
           level={1}
-          className="mt-6"
+          className="mt-10 sm:mt-14"
         />
 
         {/* 地址 + 導航 */}
         <Reveal>
-          <div className="mt-10 rounded-[1.5rem] bg-forest p-6 text-white sm:p-7">
-            <p className="text-[0.7rem] font-medium tracking-[0.22em] text-white/50">
+          <div className="mt-12 bg-forest p-8 text-white sm:p-10">
+            <p className="eyebrow text-white/55">
               地址
             </p>
 
-            <p className="mt-3 flex items-start gap-2.5 text-[1.05rem] leading-relaxed">
+            <p className="mt-5 flex items-start gap-3 font-serif text-[1.2rem] leading-[1.8] tracking-[0.06em]">
               <MapPin
                 size={19}
                 strokeWidth={1.75}
@@ -68,9 +62,9 @@ export default function TransportPage() {
               href={stay.location.directionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-forest transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-12px_rgba(0,0,0,0.5)]"
+              className="btn btn-light mt-8"
             >
-              <Navigation size={16} strokeWidth={2} aria-hidden="true" />
+              <Navigation size={16} strokeWidth={1.75} aria-hidden="true" />
               開始導航
             </a>
           </div>
@@ -80,18 +74,15 @@ export default function TransportPage() {
         <div className="mt-8 flex flex-col gap-5 sm:mt-10 sm:gap-6">
           {transport.routes.map((route, index) => (
             <Reveal key={route.id} delay={index * 80}>
-              <TransportCard route={route} />
+              <TransportCard route={route} index={index} />
             </Reveal>
           ))}
         </div>
 
         {/* 小提醒 */}
         <Reveal>
-          <div className="mt-8 rounded-[1.5rem] bg-brass/10 p-6 sm:mt-10 sm:p-7">
-            <h2 className="text-lg font-medium">
-              <span aria-hidden="true" className="mr-2.5">
-                {transport.tip.emoji}
-              </span>
+          <div className="mt-8 note-box sm:mt-10">
+            <h2 className="text-lg tracking-[0.08em]">
               {transport.tip.title}
             </h2>
             <p className="mt-3 text-[0.9rem] leading-relaxed text-muted">
@@ -102,11 +93,8 @@ export default function TransportPage() {
 
         {/* 結尾 */}
         <Reveal>
-          <div className="mt-12 text-center sm:mt-16">
-            <h2 className="font-serif text-2xl font-medium sm:text-3xl">
-              <span aria-hidden="true" className="mr-2.5">
-                {transport.closing.emoji}
-              </span>
+          <div className="mt-20 border-t border-hairline pt-16 text-center sm:mt-28">
+            <h2 className="text-[clamp(1.6rem,3.4vw,2.3rem)] tracking-[0.1em]">
               {transport.closing.title}
             </h2>
 
@@ -117,7 +105,7 @@ export default function TransportPage() {
             </div>
           </div>
         </Reveal>
-      </div>
+      </div></div>
     </section>
   );
 }

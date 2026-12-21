@@ -18,42 +18,36 @@ export default function ItinerariesPage() {
   }, []);
 
   return (
-    <section className="px-5 pb-24 pt-32 sm:px-8 sm:pb-32 sm:pt-40">
-      <div className="mx-auto max-w-4xl">
+    <section className="pb-28 pt-28 sm:pb-40 sm:pt-36">
+      <div className="container-page"><div className="max-w-4xl">
         {/* 返回度假小屋頁 */}
         <Link
           to="/stay"
-          className="group inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-medium text-muted transition-colors duration-300 hover:text-forest"
+          className="link-line text-muted"
         >
-          <ArrowLeft
-            size={16}
-            strokeWidth={2}
-            aria-hidden="true"
-            className="transition-transform duration-300 ease-out group-hover:-translate-x-1"
-          />
+          <ArrowLeft size={15} strokeWidth={1.75} aria-hidden="true" />
           返回度假小屋
         </Link>
 
         {/* 頁面標題 */}
         <SectionHeading
-          emoji="🌄"
           eyebrow="度假小屋主人推薦"
           title="半日遊・一日遊"
           description="四條從度假小屋出發的路線，從半天的輕鬆拍照，到整天的縱谷深度行程。"
           titleId="itineraries-heading"
           level={1}
-          className="mt-6"
+          className="mt-10 sm:mt-14"
         />
 
         {/* 行程卡片 */}
-        <div className="mt-12 flex flex-col gap-6 sm:mt-14 sm:gap-8">
+        <div className="mt-14 flex flex-col gap-6 sm:mt-20 sm:gap-8">
           {itineraries.map((itinerary, index) => (
             <Reveal key={itinerary.id} delay={index * 90}>
-              <ItineraryCard itinerary={itinerary} />
+              <ItineraryCard itinerary={itinerary} index={index} />
             </Reveal>
           ))}
         </div>
-      </div>
+      </div></div>
     </section>
   );
 }

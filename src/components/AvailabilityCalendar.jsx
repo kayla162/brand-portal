@@ -52,13 +52,13 @@ function MonthGrid({ year, month, today, rooms, booked, copy, className = "" }) 
 
   return (
     <div className={className}>
-      <p className="text-center font-serif text-lg font-medium sm:text-xl">
+      <p className="text-center font-serif text-lg tracking-[0.12em] sm:text-xl">
         {year} 年 {month + 1} 月
       </p>
 
       <div className="mt-5 grid grid-cols-7 gap-1 text-center">
         {WEEKDAYS.map((label) => (
-          <div key={label} className="pb-1 text-[0.7rem] font-medium text-muted">
+          <div key={label} className="pb-2 text-[0.7rem] font-medium tracking-[0.1em] text-muted">
             {label}
           </div>
         ))}
@@ -87,15 +87,15 @@ function MonthGrid({ year, month, today, rooms, booked, copy, className = "" }) 
                       .replace("{total}", String(rooms.length))
                       .replace("{free}", String(free))
               }
-              className={`flex aspect-square flex-col items-center justify-center gap-1 rounded-xl ${
+              className={`flex aspect-square flex-col items-center justify-center gap-1 rounded-[2px] ${
                 past
                   ? "text-muted/35"
                   : free === 0
-                    ? "bg-forest/[0.04] text-muted"
-                    : "bg-forest/8 text-ink"
+                    ? "bg-paper/40 text-muted"
+                    : "bg-forest/[0.07] text-ink"
               }`}
             >
-              <span className="text-[0.8rem] font-medium leading-none">{day}</span>
+              <span className="font-display text-[0.95rem] font-medium leading-none sm:text-base">{day}</span>
 
               {past ? null : (
                 <span aria-hidden="true" className="flex gap-0.5">
@@ -131,7 +131,7 @@ export default function AvailabilityCalendar({ rooms, booked, generatedAt, copy 
   const second = new Date(Date.UTC(thisYear, thisMonth + offset, 1));
 
   return (
-    <div className="rounded-[1.75rem] bg-surface p-4 ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgba(16,24,40,0.04),0_18px_40px_-22px_rgba(16,24,40,0.16)] sm:p-8">
+    <div className="border border-hairline bg-surface p-4 sm:p-10">
       {/* 導覽按鈕放在月曆「上方」而不是左右兩側。
           手機 375px 扣掉頁面與卡片留白只剩約 295px，若再被兩顆 44px 的按鈕
           夾住，七欄每格只剩 29px，數字加點根本塞不下。 */}
@@ -141,9 +141,9 @@ export default function AvailabilityCalendar({ rooms, booked, generatedAt, copy 
           onClick={() => setOffset((value) => value - 1)}
           disabled={offset === 0}
           aria-label={copy.previousMonth}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-forest transition duration-300 ease-out hover:bg-forest/8 disabled:pointer-events-none disabled:opacity-25"
+          className="inline-flex h-11 w-11 items-center justify-center border border-hairline text-ink transition-colors duration-500 hover:border-forest hover:bg-forest hover:text-canvas disabled:pointer-events-none disabled:opacity-25"
         >
-          <ChevronLeft size={20} strokeWidth={2} aria-hidden="true" />
+          <ChevronLeft size={18} strokeWidth={1.5} aria-hidden="true" />
         </button>
 
         <button
@@ -151,9 +151,9 @@ export default function AvailabilityCalendar({ rooms, booked, generatedAt, copy 
           onClick={() => setOffset((value) => value + 1)}
           disabled={offset >= copy.monthsAhead - 1}
           aria-label={copy.nextMonth}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-forest transition duration-300 ease-out hover:bg-forest/8 disabled:pointer-events-none disabled:opacity-25"
+          className="inline-flex h-11 w-11 items-center justify-center border border-hairline text-ink transition-colors duration-500 hover:border-forest hover:bg-forest hover:text-canvas disabled:pointer-events-none disabled:opacity-25"
         >
-          <ChevronRight size={20} strokeWidth={2} aria-hidden="true" />
+          <ChevronRight size={18} strokeWidth={1.5} aria-hidden="true" />
         </button>
       </div>
 
@@ -177,7 +177,7 @@ export default function AvailabilityCalendar({ rooms, booked, generatedAt, copy 
         />
       </div>
 
-      <div className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[0.8rem] text-muted">
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-hairline pt-6 text-[0.8rem] tracking-[0.06em] text-muted">
         <span className="inline-flex items-center gap-2">
           <span aria-hidden="true" className="h-2 w-2 rounded-full bg-forest" />
           {copy.legendAvailable}

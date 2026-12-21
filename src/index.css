@@ -3,34 +3,50 @@
 /* ==========================================================================
    設計 Token（Tailwind v4 直接在 CSS 定義主題）
    改這裡就能換掉整站配色、字型、動畫節奏。
+
+   風格方向：「山海手帖」—— 像一本印在溫潤紙上的旅宿刊物。
+     · 用真實照片說話，不用漸層光暈與裝飾圖示
+     · 大字級襯線標題 + 細線分隔 + 編號，取代陰影卡片
+     · 直角或極小圓角，避免「到處都是膠囊按鈕」的樣板感
    ========================================================================== */
 @theme {
   /* 字型 */
   --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", ui-sans-serif,
     system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-serif: "Noto Serif TC", "Songti TC", "PingFang TC", ui-serif, Georgia, serif;
+  /* 拉丁字與數字用的展示字體（編號、英文小標） */
+  --font-display: "Cormorant Garamond", "Noto Serif TC", ui-serif, Georgia, serif;
 
   /* 色彩 */
-  --color-canvas: #fbf9f6; /* 頁面底色（象牙白） */
-  --color-surface: #ffffff; /* 卡片底色 */
-  --color-ink: #1a1c1b; /* 主文字 */
-  --color-muted: #6b6f6c; /* 次要文字 */
-  --color-hairline: #e8e3da; /* 分隔線 */
-  --color-forest: #1e3b33; /* 主色：墨綠 */
-  --color-forest-soft: #2c544a; /* 主色淺階 */
-  --color-brass: #a9834e; /* 輔色：黃銅 */
+  --color-canvas: #f4f0e8; /* 頁面底色（米紙） */
+  --color-paper: #ebe5d9; /* 次要底色（深一階的紙） */
+  --color-surface: #faf8f3; /* 卡片底色 */
+  --color-ink: #1d201e; /* 主文字（墨） */
+  --color-muted: #6a6b64; /* 次要文字 */
+  --color-hairline: #d9d1c2; /* 分隔線 */
+  --color-forest: #22372f; /* 主色：山林墨綠 */
+  --color-forest-soft: #34504a; /* 主色淺階 */
+  --color-brass: #9a7442; /* 輔色：陶土黃銅 */
+  --color-sea: #3e5a63; /* 點綴：太平洋灰藍 */
+
+  /* 圓角：刻意收小 */
+  --radius-card: 3px;
 
   /* 動畫 */
-  --animate-rise: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-nudge: nudge 2.6s ease-in-out infinite;
-  --animate-drift: drift 22s ease-in-out infinite;
-  --animate-drift-slow: drift 34s ease-in-out infinite reverse;
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --animate-rise: rise 1.1s var(--ease-out-expo) both;
+  --animate-line: line-up 1.25s var(--ease-out-expo) both;
+  --animate-fade: fade 1.4s ease both;
+  --animate-page: fade 0.7s ease both;
+  --animate-scroll-cue: scroll-cue 2.4s var(--ease-out-expo) infinite;
+  --animate-marquee: marquee 48s linear infinite;
+  --animate-ken-burns: ken-burns 2.6s var(--ease-out-expo) both;
 }
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translate3d(0, 20px, 0);
+    transform: translate3d(0, 28px, 0);
   }
   to {
     opacity: 1;
@@ -38,23 +54,61 @@
   }
 }
 
-@keyframes nudge {
-  0%,
-  100% {
-    transform: translateY(0);
+/* 標題逐行由遮罩下方滑上來 */
+@keyframes line-up {
+  from {
+    transform: translate3d(0, 105%, 0);
   }
-  50% {
-    transform: translateY(6px);
+  to {
+    transform: translate3d(0, 0, 0);
   }
 }
 
-@keyframes drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
+@keyframes fade {
+  from {
+    opacity: 0;
   }
-  50% {
-    transform: translate3d(2%, -3%, 0) scale(1.06);
+  to {
+    opacity: 1;
+  }
+}
+
+/* Hero 底部那條會「流下去」的細線 */
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Hero 照片載入時由略大緩緩收回 */
+@keyframes ken-burns {
+  from {
+    scale: 1.12;
+  }
+  to {
+    scale: 1;
   }
 }
 
@@ -72,30 +126,328 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-weight: 400;
-    line-height: 1.7;
-    letter-spacing: 0.01em;
+    line-height: 1.8;
+    letter-spacing: 0.02em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* 紙張顆粒：極淡的雜訊，讓大面積底色不會像純色螢幕 */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+    opacity: 0.06;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   h1,
   h2,
   h3 {
     font-family: var(--font-serif);
-    line-height: 1.25;
-    letter-spacing: -0.01em;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+
+  /* Cormorant 預設是舊式數字（高低不齊），日期、編號一律用齊線數字 */
+  .font-display {
+    font-feature-settings: "lnum";
   }
 
   ::selection {
-    background-color: color-mix(in srgb, var(--color-forest) 18%, transparent);
+    background-color: var(--color-forest);
+    color: var(--color-canvas);
   }
 
   /* 鍵盤操作時才顯示外框，滑鼠點擊不顯示 */
   :focus-visible {
-    outline: 2px solid var(--color-forest);
-    outline-offset: 3px;
-    border-radius: 4px;
+    outline: 1.5px solid currentColor;
+    outline-offset: 4px;
   }
+}
+
+/* ==========================================================================
+   共用元件樣式
+   全站的按鈕、標籤、卡片都從這裡取，改一處就能統一整站質感。
+   ========================================================================== */
+@layer components {
+  /* 頁面最外層的左右留白與最大寬度 */
+  .container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 82rem;
+    padding-inline: clamp(1.25rem, 5vw, 4rem);
+  }
+
+  /* 小標：前面帶一段細線，取代全大寫字距標籤 */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    color: var(--color-brass);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+  /* 編號（01、02…）—— 用拉丁展示字體的斜體 */
+  .numeral {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    font-feature-settings: "lnum";
+  }
+
+  /* ---------- 按鈕 ---------- */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.6rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    border-radius: 2px;
+    isolation: isolate;
+    overflow: hidden;
+    transition:
+      color 0.5s var(--ease-out-expo),
+      background-color 0.5s var(--ease-out-expo),
+      border-color 0.5s var(--ease-out-expo);
+  }
+  /* 滑過時由左往右「刷」上一層底色 */
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.6s var(--ease-out-expo);
+  }
+  .btn:hover::before,
+  .btn:focus-visible::before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .btn svg {
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  .btn:hover svg:last-child {
+    transform: translateX(4px);
+  }
+
+  .btn-solid {
+    background-color: var(--color-forest);
+    color: var(--color-canvas);
+  }
+  .btn-solid::before {
+    background-color: var(--color-ink);
+  }
+
+  .btn-outline {
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 28%, transparent);
+  }
+  .btn-outline::before {
+    background-color: var(--color-ink);
+  }
+  .btn-outline:hover,
+  .btn-outline:focus-visible {
+    color: var(--color-canvas);
+  }
+
+  /* 深色底（照片、墨綠區塊）上用 */
+  .btn-light {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+  .btn-light::before {
+    background-color: #fff;
+  }
+
+  .btn-ghost-light {
+    color: #fff;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.45);
+  }
+  .btn-ghost-light::before {
+    background-color: #fff;
+  }
+  .btn-ghost-light:hover,
+  .btn-ghost-light:focus-visible {
+    color: var(--color-ink);
+  }
+
+  .btn-sm {
+    min-height: 2.75rem;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* 文字連結：底線由左往右畫出 */
+  .link-line {
+    position: relative;
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--color-ink);
+  }
+  .link-line::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.55rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0.35);
+    transform-origin: left;
+    transition: transform 0.6s var(--ease-out-expo);
+  }
+  .link-line:hover::after,
+  .link-line:focus-visible::after {
+    transform: scaleX(1);
+  }
+  .link-line svg {
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  .link-line:hover svg {
+    transform: translateX(3px);
+  }
+
+  /* 小標籤 */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+    border: 1px solid currentColor;
+    border-radius: 1px;
+  }
+
+  /* 文字卡片：紙面 + 細框，滑過時框線加深、頂端畫出一條線 */
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-card);
+    transition: border-color 0.5s var(--ease-out-expo);
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    right: -1px;
+    top: -1px;
+    height: 2px;
+    background: var(--color-forest);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.7s var(--ease-out-expo);
+  }
+  .card:hover,
+  .card:focus-within {
+    border-color: color-mix(in srgb, var(--color-ink) 30%, transparent);
+  }
+  .card:hover::before,
+  .card:focus-within::before {
+    transform: scaleX(1);
+  }
+
+  /* 提醒框 */
+  .note-box {
+    border-left: 2px solid var(--color-brass);
+    background-color: color-mix(in srgb, var(--color-brass) 7%, transparent);
+    padding: 1.4rem 1.6rem;
+  }
+
+  /* 圖片滑過時緩慢放大 */
+  .img-zoom img {
+    transition: scale 1.4s var(--ease-out-expo);
+  }
+  .img-zoom:hover img {
+    scale: 1.045;
+  }
+
+  /* 標題逐行動畫：外層遮住，內層滑上 */
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+  .line-mask > span {
+    display: block;
+    animation: var(--animate-line);
+  }
+}
+
+/* ==========================================================================
+   捲動進場（Reveal 元件使用）
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+  transition:
+    opacity 1.1s var(--ease-out-expo),
+    transform 1.3s var(--ease-out-expo);
+}
+.reveal[data-revealed="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* 圖片用「幕簾拉開」的方式出場（裁切在內層，原因見 Reveal.jsx） */
+.reveal-mask-inner {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.5s var(--ease-out-expo);
+}
+.reveal-mask-inner img {
+  scale: 1.18;
+  transition: scale 1.9s var(--ease-out-expo);
+}
+.reveal-mask[data-revealed="true"] > .reveal-mask-inner {
+  clip-path: inset(0 0 0 0);
+}
+.reveal-mask[data-revealed="true"] > .reveal-mask-inner img {
+  scale: 1;
 }
 
 /* ==========================================================================
@@ -111,5 +463,15 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-mask-inner {
+    clip-path: none;
+  }
+  .reveal-mask-inner img {
+    scale: 1;
   }
 }

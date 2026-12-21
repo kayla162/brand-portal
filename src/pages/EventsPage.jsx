@@ -49,31 +49,25 @@ export default function EventsPage() {
     .sort((a, b) => a.startDate.localeCompare(b.startDate));
 
   return (
-    <section className="px-5 pb-24 pt-32 sm:px-8 sm:pb-32 sm:pt-40">
-      <div className="mx-auto max-w-6xl">
+    <section className="pb-28 pt-28 sm:pb-40 sm:pt-36">
+      <div className="container-page">
         {/* 返回度假小屋頁 */}
         <Link
           to="/stay"
-          className="group inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-medium text-muted transition-colors duration-300 hover:text-forest"
+          className="link-line text-muted"
         >
-          <ArrowLeft
-            size={16}
-            strokeWidth={2}
-            aria-hidden="true"
-            className="transition-transform duration-300 ease-out group-hover:-translate-x-1"
-          />
+          <ArrowLeft size={15} strokeWidth={1.75} aria-hidden="true" />
           返回度假小屋
         </Link>
 
         {/* 頁面標題 */}
         <SectionHeading
-          emoji={eventsPage.emoji}
           eyebrow={eventsPage.eyebrow}
           title={eventsPage.title}
           description={eventsPage.description}
           titleId="events-heading"
           level={1}
-          className="mt-6"
+          className="mt-10 sm:mt-14"
         />
 
         {/* 提醒 */}
@@ -100,7 +94,7 @@ export default function EventsPage() {
             ))}
           </div>
         ) : (
-          <p className="mt-10 rounded-[1.5rem] bg-surface p-6 text-[0.95rem] text-muted ring-1 ring-black/[0.06] sm:mt-12">
+          <p className="mt-10 border-y border-hairline py-10 text-center text-[0.95rem] text-muted sm:mt-12">
             {eventsPage.emptyText}
           </p>
         )}
@@ -114,8 +108,8 @@ export default function EventsPage() {
 
         {/* 看完整活動列表 */}
         <Reveal>
-          <div className="mt-8 rounded-[1.5rem] bg-brass/10 p-6 sm:mt-10 sm:p-7">
-            <h2 className="text-lg font-medium">想看更多台東的活動？</h2>
+          <div className="mt-8 note-box sm:mt-10">
+            <h2 className="text-lg tracking-[0.08em]">想看更多台東的活動？</h2>
             <p className="mt-2.5 text-[0.9rem] leading-relaxed text-muted">
               這裡列出的是目前進行中的活動。完整的活動列表可以到官方網站查看。
             </p>
@@ -123,10 +117,10 @@ export default function EventsPage() {
               href={eventsPage.moreLink.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-sm font-medium text-white transition-[translate,background-color] duration-300 ease-out hover:-translate-y-0.5 hover:bg-forest-soft"
+              className="btn btn-solid btn-sm mt-6"
             >
               {eventsPage.moreLink.label}
-              <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />
+              <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
             </a>
           </div>
         </Reveal>

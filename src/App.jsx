@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import Footer from "./components/Footer.jsx";
 import Header from "./components/Header.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
@@ -18,6 +18,9 @@ import StayPage from "./pages/StayPage.jsx";
  * 再到 src/pages/ 建立對應的頁面元件即可。
  */
 export default function App() {
+  // 換頁時用 key 讓內容重新掛載，播一次淡入，切換不會那麼生硬
+  const { pathname } = useLocation();
+
   return (
     <div id="top" className="min-h-dvh bg-canvas">
       <ScrollToTop />
@@ -25,14 +28,14 @@ export default function App() {
       {/* 鍵盤使用者的跳過導覽連結：用 Tab 進入頁面時才會出現 */}
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-forest focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-forest focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-white"
       >
         跳至主要內容
       </a>
 
       <Header />
 
-      <main id="main">
+      <main id="main" key={pathname} className="animate-page">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/stay" element={<StayPage />} />
