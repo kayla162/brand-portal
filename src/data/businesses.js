@@ -35,7 +35,7 @@ export const businesses = [
     image: "/images/hotel.jpg",
     imageAlt: "和顏悦舍外觀照片",
     links: {
-      facebook: "https://www.facebook.com/share/1C47kvLZhQ/?mibextid=wwXIfr",
+      facebook: "https://www.facebook.com/profile.php?id=100084135051195",
       instagram: "https://www.instagram.com/hxu298688?igsi=MWJtYnpsbnczNmw5MA==",
       line: "https://line.me/R/ti/p/@706nlpsu",
       booking:
@@ -54,10 +54,10 @@ export const businesses = [
     image: "/images/store-a.jpg",
     imageAlt: "賣場 A 的精選商品情境照",
     links: {
-      facebook: "https://www.facebook.com/share/1B5ymaWk5Q/?mibextid=wwXIfr",
+      facebook: "https://www.facebook.com/profile.php?id=100057585393809",
       instagram: "https://www.instagram.com/kayla.swag.19?igsi=NWpibDdsNzIyY2hs&utm_source=qr",
       line: "https://line.me/ti/p/x8Mttzc9sf",
-      website: "https://tw.shp.ee/9nCtqQxV"
+      website: "https://shopee.tw/shop/3050006"
     },
     primary: "website",
     primaryLabel: "前往賣場",
@@ -71,10 +71,10 @@ export const businesses = [
     image: "/images/store-b.jpg",
     imageAlt: "賣場 B 的生活選物情境照",
     links: {
-      facebook: "https://www.facebook.com/share/1B5ymaWk5Q/?mibextid=wwXIfr",
+      facebook: "https://www.facebook.com/profile.php?id=100057585393809",
       instagram: "https://www.instagram.com/kayla.swag.19?igsi=NWpibDdsNzIyY2hs&utm_source=qr",
       line: "https://line.me/ti/p/x8Mttzc9sf",
-      website: "https://tw.shp.ee/8G7WEMpL"
+      website: "https://shopee.tw/shop/192801004"
     },
     primary: "website",
     primaryLabel: "前往賣場",
