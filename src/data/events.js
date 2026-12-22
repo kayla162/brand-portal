@@ -1,4 +1,5 @@
 import generated from "./events.generated.json";
+import { tidyDescription } from "../lib/eventText.js";
 
 /**
  * ============================================================================
@@ -46,8 +47,26 @@ export const eventsPage = {
  */
 export const LOCAL_TOWN = "長濱鄉";
 
-/** 自動抓回來的活動清單 */
-export const events = generated.events;
+/**
+ * 自己寫的活動介紹（選填）。
+ * 官方介紹太短或寫得不好時，在這裡用「活動名稱」對應你想顯示的文字，
+ * 網站就會改用這段，不用等每日更新。名稱要跟網頁上顯示的一字不差。
+ * 活動結束、名稱換年份後，舊的那行留著也不會有影響，可以隨時刪掉。
+ *
+ * 範例（照這個格式寫在下面的大括號裡）：
+ *   "2026 漁港走讀": "（在這裡寫你確認過的介紹文字）",
+ */
+export const descriptionOverrides = {
+};
+
+/**
+ * 自動抓回來的活動清單。
+ * 介紹文字的優先順序：上面自己寫的 → 官方原文（截斷的句子會自動整理，見 lib/eventText.js）
+ */
+export const events = generated.events.map((event) => ({
+  ...event,
+  description: descriptionOverrides[event.name] ?? tidyDescription(event.description),
+}));
 
 /** 資料最後更新時間（ISO 字串） */
 export const eventsUpdatedAt = generated._更新時間;

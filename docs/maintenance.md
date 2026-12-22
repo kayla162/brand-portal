@@ -150,6 +150,9 @@ TDX 觀光活動 API → scripts/fetch-taitung-events.mjs
 
 頁面文字（標題、說明、提醒）在 `data/events.js`，這部分是手動維護的。
 
+活動介紹被截斷（停在逗號）時，網站會自動整理成完整句子或加上「…」，不會補寫原文沒有的內容。
+想換成自己寫的介紹 → 在 `data/events.js` 的 `descriptionOverrides` 用活動名稱對應文字，存檔部署後立刻生效。
+
 ⚠️ `events.generated.json` 是自動產生的，改了下次會被覆蓋。
 
 **需要在 GitHub 設定兩個 Secret**（Settings → Secrets and variables → Actions）：
