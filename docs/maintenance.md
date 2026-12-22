@@ -46,6 +46,7 @@
     │   ├── attractions.js          附近景點（分組 + 11 個景點）
     │   ├── itineraries.js          半日遊 / 一日遊 四條路線
     │   ├── transport.js            交通方式五種路線
+    │   ├── assistant.js            問答小管家：常見問題與畫面文字
     │   ├── events.js               台東活動頁文字
     │   ├── events.generated.json   ★ 自動產生，請勿手動編輯
     │   ├── availability.js         空房日曆設定（房間、日曆網址）與文案
@@ -67,6 +68,7 @@
         ├── ItineraryCard.jsx       行程卡片
         ├── TransportCard.jsx       交通路線卡片
         ├── EventCard.jsx           活動卡片
+        ├── AssistantWidget.jsx     右下角「長濱旅遊小管家」問答視窗
         ├── AvailabilityCalendar.jsx 空房月曆
         ├── RouteSteps.jsx          路線站點串（行程頁與交通頁共用）
         ├── SectionHeading.jsx      區塊標題（各頁共用，避免重複樣式）
@@ -163,6 +165,28 @@ TDX 觀光活動 API → scripts/fetch-taitung-events.mjs
 ```bash
 node --env-file=scripts/.env scripts/fetch-taitung-events.mjs
 ```
+
+### 長濱旅遊小管家（右下角問答按鈕）→ `data/assistant.js`
+
+每一頁右下角都有一個圓形按鈕，點開是問答視窗，有兩種模式：
+
+- **體驗模式（預設）**：點「常見問題」按鈕，顯示寫好的固定回覆，不花錢、不需要金鑰。
+  回覆內容是從交通、美食、景點、行程、活動等資料**自動組出來**的，改那些資料這裡會一起更新。
+  想改問題文字、順序或增減問題 → 改 `data/assistant.js` 的 `quickQuestions`。
+- **自由對話**：訪客貼上**自己的** Claude、Gemini 或 OpenAI 金鑰（看開頭自動辨識是哪一家），
+  就能自由提問、請 AI 排行程，費用由那把金鑰的帳號支付。
+
+金鑰的安全設計：
+
+- 本站沒有後端，金鑰只存在訪客的瀏覽器裡；預設關掉網頁就忘記，
+  訪客勾選「在這台裝置記住」才會存進 localStorage，也有「清除金鑰」按鈕。
+- 提問時，瀏覽器直接把對話送到訪客選的 AI 服務商，不會經過本站。
+
+AI 的回答範圍與規則寫在 `src/lib/assistant/knowledge.js` 的 `RULES`：
+限定扮演長濱旅遊小管家、網站資料沒寫的事（房價、空房、營業時間…）不准猜、
+其他主題禮貌拒答。AI 看到的背景資料一樣是從網站資料自動組出來的。
+
+要換 AI 模型 → 改 `src/lib/assistant/providers.js` 最上面的 `PROVIDERS`。
 
 ### 改交通方式 → `data/transport.js`
 

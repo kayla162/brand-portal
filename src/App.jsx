@@ -1,4 +1,5 @@
 import { Route, Routes, useLocation } from "react-router-dom";
+import AssistantWidget from "./components/AssistantWidget.jsx";
 import Footer from "./components/Footer.jsx";
 import Header from "./components/Header.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
@@ -50,6 +51,9 @@ export default function App() {
       </main>
 
       <Footer />
+
+      {/* 右下角的長濱旅遊小管家（每一頁都有） */}
+      <AssistantWidget />
     </div>
   );
 }
